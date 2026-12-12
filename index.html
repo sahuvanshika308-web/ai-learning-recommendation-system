@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="AI-Powered Personalized Learning Recommendation System by Vanshika Sahu — adaptive diagnostic, prerequisite-first roadmap, mastery quizzes and curated resources. Open demo, no login needed." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='66' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E" />
+<title>AI Learning Recommendation System — Vanshika Sahu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5fb; --bg2:#eceef9; --card:#ffffff; --card2:#f7f8ff;
+  --ink:#14142b; --muted:#5b5f7a; --line:#e2e4f2;
+  --violet:#6d28d9; --violet2:#8b5cf6; --teal:#0d9488; --amber:#d97706; --rose:#e11d48; --green:#059669;
+  --grad:linear-gradient(120deg,#6d28d9,#2563eb 55%,#0d9488);
+  --shadow:0 10px 30px rgba(30,27,75,.10); --shadow-lg:0 24px 60px rgba(30,27,75,.18);
+  --radius:18px;
+}
+[data-theme="dark"]{
+  --bg:#0b0b1c; --bg2:#10102a; --card:#161633; --card2:#1b1b3d;
+  --ink:#f1f2ff; --muted:#a6a9c9; --line:#2a2a52;
+  --shadow:0 10px 30px rgba(0,0,0,.45); --shadow-lg:0 24px 60px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
+h1,h2,h3,.display{font-family:"Sora",sans-serif;line-height:1.15;margin:0}
+a{color:var(--violet);text-decoration:none}
+[data-theme="dark"] a{color:#b79cff}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1160px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Sora",sans-serif;font-weight:800;font-size:1.02rem;color:var(--ink);background:none;border:0;padding:4px 0;text-align:left}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex:none;box-shadow:var(--shadow)}
+.brand small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.02em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav button{background:none;border:0;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 14px;border-radius:12px}
+.nav button:hover{color:var(--ink);background:var(--card2)}
+.nav button.active{color:#fff;background:var(--violet)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;flex:none}
+.icon-btn svg{width:20px;height:20px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(13,148,136,.28),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg))}
+.hero-in{padding:64px 20px 56px;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:800;color:var(--violet);box-shadow:var(--shadow)}
+[data-theme="dark"] .eyebrow{color:#c4b5fd}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;margin:20px 0 16px;letter-spacing:-.02em}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:34rem;margin:0 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:14px;padding:14px 24px;font-weight:800;font-size:1rem;background:var(--grad);color:#fff;box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:.92rem;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hero-stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero-stats div b{font-family:"Sora",sans-serif;font-size:1.5rem;display:block}
+.hero-stats div span{color:var(--muted);font-size:.85rem;font-weight:600}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:24px}
+.preview h3{font-size:1rem;margin-bottom:4px}
+.preview .sub{color:var(--muted);font-size:.87rem;margin:0 0 18px}
+.path-step{display:flex;gap:14px;padding:13px 0;border-top:1px dashed var(--line)}
+.path-step:first-of-type{border-top:0}
+.step-dot{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:var(--violet)}
+.step-dot.done{background:var(--green)} .step-dot.lock{background:var(--muted)}
+.path-step b{display:block;font-size:.96rem}
+.path-step span{color:var(--muted);font-size:.84rem}
+.meter{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+section.block{padding:56px 0 8px}
+.section-head{max-width:44rem;margin-bottom:28px}
+.section-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+.section-head p{color:var(--muted);margin:10px 0 0;font-size:1.02rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{color:var(--muted);margin:0;font-size:.95rem}
+.feat-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;color:#fff}
+.feat-icon svg{width:24px;height:24px}
+.fi-v{background:linear-gradient(135deg,#6d28d9,#8b5cf6)} .fi-t{background:linear-gradient(135deg,#0d9488,#14b8a6)} .fi-b{background:linear-gradient(135deg,#2563eb,#38bdf8)}
+.track-card{position:relative;overflow:hidden}
+.track-card .tag{position:absolute;top:20px;right:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+.chip.violet{background:rgba(109,40,217,.12);color:var(--violet);border-color:transparent}
+[data-theme="dark"] .chip.violet{color:#c4b5fd}
+.chip.teal{background:rgba(13,148,136,.14);color:var(--teal);border-color:transparent}
+.chip.amber{background:rgba(217,119,6,.14);color:var(--amber);border-color:transparent}
+.chip.rose{background:rgba(225,29,72,.12);color:var(--rose);border-color:transparent}
+.chip.green{background:rgba(5,150,105,.14);color:var(--green);border-color:transparent}
+.topic-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:6px}
+.rule{display:flex;gap:13px;align-items:flex-start}
+.rule .n{width:30px;height:30px;flex:none;border-radius:9px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.88rem}
+.rule b{display:block}.rule span{color:var(--muted);font-size:.92rem}
+footer{margin-top:72px;border-top:1px solid var(--line);background:var(--card)}
+.footer-in{max-width:1160px;margin:0 auto;padding:36px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.footer-in p{margin:0;color:var(--muted);font-size:.92rem}
+.footer-links{display:flex;gap:10px;flex-wrap:wrap}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:12px;font-weight:800;color:var(--ink);background:var(--card2);font-size:.92rem}
+/* app views */
+.view{padding:40px 0 24px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.view-head{margin-bottom:26px}
+.view-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800}
+.view-head p{color:var(--muted);margin:8px 0 0;max-width:42rem}
+.field{margin-bottom:28px}
+.field>label,.field>.flabel{display:block;font-family:"Sora",sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:6px}
+.field .hint{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.opt{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);transition:border-color .15s,background .15s}
+.opt b{display:block;font-size:1rem;margin-bottom:4px}
+.opt span{color:var(--muted);font-size:.88rem}
+.opt.sel{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 7%,var(--card))}
+.range-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--violet);height:36px}
+.minutes-badge{font-family:"Sora",sans-serif;font-weight:800;font-size:1.3rem;background:var(--grad);color:#fff;border-radius:14px;padding:10px 20px;white-space:nowrap}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700}
+.preset.sel{background:var(--violet);color:#fff;border-color:var(--violet)}
+.progress-track{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.progress-track i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .35s}
+.q-card{max-width:760px;margin:0 auto}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.q-meta .spacer{flex:1}
+.q-text{font-family:"Sora",sans-serif;font-size:1.3rem;font-weight:700;margin:0 0 22px;line-height:1.35}
+.answer{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:11px;color:var(--ink);font-size:1rem;font-weight:600}
+.answer .letter{width:32px;height:32px;flex:none;border-radius:9px;background:var(--bg2);display:grid;place-items:center;font-weight:800;font-size:.88rem}
+.answer.sel{border-color:var(--violet)}
+.answer.correct{border-color:var(--green);background:rgba(5,150,105,.1)}
+.answer.wrong{border-color:var(--rose);background:rgba(225,29,72,.08)}
+.feedback{border-radius:14px;padding:16px 18px;margin:18px 0;font-weight:600}
+.feedback.ok{background:rgba(5,150,105,.12);color:var(--green)}
+.feedback.bad{background:rgba(225,29,72,.1);color:var(--rose)}
+.feedback p{margin:6px 0 0;color:var(--ink);font-weight:500;font-size:.94rem}
+.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.stack{display:grid;gap:18px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.kpi b{font-family:"Sora",sans-serif;font-size:1.55rem;display:block}
+.kpi span{color:var(--muted);font-size:.83rem;font-weight:700}
+.diag-list{margin:0;padding:0;list-style:none}
+.diag-list li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);font-size:.95rem;align-items:flex-start}
+.diag-list li:first-child{border-top:0}
+.diag-list .ic{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:800;margin-top:1px}
+.ic.g{background:var(--green)} .ic.r{background:var(--rose)} .ic.v{background:var(--violet)}
+.card-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-title h3{flex:1}
+.plan-task{display:flex;gap:14px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:14px;margin-bottom:11px;background:var(--card2);width:100%;text-align:left;color:var(--ink)}
+.plan-task .box{width:28px;height:28px;flex:none;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800;background:var(--card)}
+.plan-task.done .box{background:var(--green);border-color:var(--green)}
+.plan-task.done .pt-title{text-decoration:line-through;color:var(--muted)}
+.pt-title{font-weight:800;display:block}
+.pt-sub{color:var(--muted);font-size:.87rem}
+.pt-min{margin-left:auto;flex:none;font-family:"Sora",sans-serif;font-weight:800;color:var(--violet)}
+[data-theme="dark"] .pt-min{color:#c4b5fd}
+.road-step{display:flex;gap:16px;padding:20px;border:1px solid var(--line);border-radius:16px;margin-bottom:13px;background:var(--card);align-items:flex-start}
+.road-step.next{border-color:var(--violet);box-shadow:0 0 0 3px color-mix(in srgb,var(--violet) 18%,transparent)}
+.road-step.locked{opacity:.72}
+.road-num{width:42px;height:42px;flex:none;border-radius:13px;background:var(--bg2);display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800}
+.road-step.next .road-num{background:var(--grad);color:#fff}
+.road-body{flex:1;min-width:0}
+.road-body h4{margin:0 0 5px;font-family:"Sora",sans-serif;font-size:1.05rem}
+.why{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.meta-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.res-links{display:flex;gap:8px;flex-wrap:wrap}
+.res-links a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:.86rem;font-weight:700;color:var(--ink)}
+.mastery-row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:7px 0;font-size:.9rem}
+.mastery-row .mname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mastery-row .mpct{font-family:"Sora",sans-serif;font-weight:800;text-align:right}
+.bar{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.alert{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(217,119,6,.12);margin-bottom:11px;align-items:flex-start}
+.alert b{display:block}.alert span{color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);font-size:.95rem;margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.toolbar input[type=search],.toolbar select{min-height:48px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);padding:12px 16px;font-family:inherit;font-size:.96rem}
+.toolbar input[type=search]{flex:1;min-width:200px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:10px;padding:10px 18px;font-weight:800;color:var(--muted)}
+.seg button.active{background:var(--violet);color:#fff}
+.res-card{display:flex;flex-direction:column;gap:9px}
+.res-card h3{font-size:1.02rem;margin:0}
+.res-card .src{color:var(--muted);font-size:.87rem;font-weight:700}
+.res-card a.open{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-weight:800;min-height:44px}
+.graph-track{margin-bottom:30px}
+.graph-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 0;border-top:1px dashed var(--line)}
+.graph-row:first-of-type{border-top:0}
+.node{background:var(--card);border:2px solid var(--violet);border-radius:12px;padding:9px 15px;font-weight:800;font-size:.92rem}
+.node.root{border-color:var(--teal)}
+.arrow{color:var(--muted);font-weight:800}
+.req{color:var(--muted);font-size:.9rem}
+.practice li{margin-bottom:10px;font-size:.97rem}
+.practice{margin:0;padding-left:20px}
+.timer{font-family:"Sora",sans-serif;font-weight:800;font-size:1.05rem;background:var(--bg2);border-radius:11px;padding:8px 15px}
+.result-hero{text-align:center;padding:34px 24px}
+.result-hero .score{font-family:"Sora",sans-serif;font-size:3.2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner{border-radius:16px;padding:18px 20px;background:var(--grad);color:#fff;margin-bottom:18px}
+.banner b{font-family:"Sora",sans-serif;font-size:1.08rem;display:block;margin-bottom:4px}
+.banner p{margin:0;opacity:.92;font-size:.95rem}
+.bottom-nav{display:none}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding-top:44px}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .rules{grid-template-columns:1fr}
+  .opt-grid,.opt-grid.cols3{grid-template-columns:1fr}
+  .nav{display:none}
+  .mastery-row{grid-template-columns:110px 1fr 42px}
+  body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);padding:6px}
+  .bottom-nav button{flex:1;border:0;background:none;border-radius:15px;color:var(--muted);font-weight:800;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;min-height:56px}
+  .bottom-nav button svg{width:21px;height:21px}
+  .bottom-nav button.active{background:var(--violet);color:#fff}
+  footer{margin-bottom:70px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" data-nav="home" aria-label="Go to home">
+      <span class="brand-mark">V</span>
+      <span>AI Learning Path<small>Personalized Recommendation System</small></span>
+    </button>
+    <nav class="nav" id="topNav" aria-label="Main navigation"></nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark and light mode"></button>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="footer-in">
+    <p><strong style="color:var(--ink)">Built by Vanshika Sahu</strong><br>AI-Powered Personalized Learning Recommendation System — college major project.</p>
+    <div class="footer-links">
+      <a href="https://sahuvanshika308-web.github.io/" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://github.com/sahuvanshika308-web/ai-learning-recommendation-system" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </div>
+</footer>
+<nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
+<script>
+"use strict";
+/* ============ Seed data: 2 tracks, 18 topics, 36 curated resources ============ */
+var TRACKS = {
+  dsa:{name:"Data Structures & Algorithms", short:"DSA"},
+  fullstack:{name:"Full-Stack Web Development", short:"Full-Stack"}
+};
+var TOPICS = [
+ {id:"programming-basics",title:"Programming Basics & Complexity",track:"dsa",diff:"Beginner",mins:90,pre:[],desc:"Variables, loops, functions and Big-O thinking — the foundation for everything else.",tasks:["Write a function that returns the second largest number in a list","Analyse the time complexity of 5 small code snippets"]},
+ {id:"arrays-strings",title:"Arrays & Strings",track:"dsa",diff:"Beginner",mins:120,pre:["programming-basics"],desc:"Two pointers, sliding window and prefix sums on the most-asked interview structure.",tasks:["Solve Two Sum and Best Time to Buy and Sell Stock on LeetCode","Implement a sliding-window maximum-sum subarray"]},
+ {id:"hashing",title:"Hashing & Hash Maps",track:"dsa",diff:"Beginner",mins:90,pre:["arrays-strings"],desc:"Frequency counting and O(1) lookups with hash maps and sets.",tasks:["Solve Valid Anagram and Group Anagrams","Count word frequencies in a paragraph"]},
+ {id:"linked-lists",title:"Linked Lists",track:"dsa",diff:"Intermediate",mins:120,pre:["arrays-strings"],desc:"Singly/doubly linked lists, fast-slow pointers and in-place reversal.",tasks:["Reverse a linked list iteratively and recursively","Detect a cycle with Floyd's algorithm"]},
+ {id:"stacks-queues",title:"Stacks & Queues",track:"dsa",diff:"Intermediate",mins:90,pre:["linked-lists"],desc:"LIFO/FIFO structures, monotonic stacks and BFS queues.",tasks:["Solve Valid Parentheses and Min Stack","Implement a queue using two stacks"]},
+ {id:"sorting-searching",title:"Sorting & Binary Search",track:"dsa",diff:"Intermediate",mins:120,pre:["arrays-strings"],desc:"Merge/quick sort intuition and binary search on answer space.",tasks:["Implement binary search and search in a rotated array","Compare sort runtimes on random data"]},
+ {id:"trees",title:"Trees & Binary Search Trees",track:"dsa",diff:"Intermediate",mins:150,pre:["stacks-queues","hashing"],desc:"Traversals, BST properties, height, diameter and lowest common ancestor.",tasks:["Implement inorder, preorder and postorder traversals","Validate a binary search tree"]},
+ {id:"graphs",title:"Graphs: BFS, DFS & Shortest Paths",track:"dsa",diff:"Advanced",mins:180,pre:["trees"],desc:"Adjacency lists, BFS/DFS, topological sort and Dijkstra.",tasks:["Solve Number of Islands with BFS and DFS","Implement Dijkstra on a weighted graph"]},
+ {id:"dynamic-programming",title:"Dynamic Programming",track:"dsa",diff:"Advanced",mins:180,pre:["arrays-strings","trees"],desc:"Memoisation, tabulation and classic patterns: knapsack, LCS, coin change.",tasks:["Solve Climbing Stairs, House Robber and Coin Change","Write both memoised and tabulated versions"]},
+ {id:"html-css",title:"HTML & CSS Fundamentals",track:"fullstack",diff:"Beginner",mins:120,pre:[],desc:"Semantic HTML, Flexbox, Grid and responsive design.",tasks:["Build a responsive portfolio page with Flexbox and Grid","Recreate a landing-page hero section"]},
+ {id:"javascript",title:"JavaScript Essentials",track:"fullstack",diff:"Beginner",mins:150,pre:["html-css"],desc:"DOM, events, arrays/objects, ES6+ syntax and fetch.",tasks:["Build a to-do app with localStorage","Fetch and render data from a public API"]},
+ {id:"typescript",title:"TypeScript for Web Apps",track:"fullstack",diff:"Intermediate",mins:120,pre:["javascript"],desc:"Types, interfaces, generics and safer React code.",tasks:["Convert a JavaScript file to TypeScript with strict types","Type an API response with interfaces"]},
+ {id:"react",title:"React & Component Design",track:"fullstack",diff:"Intermediate",mins:180,pre:["javascript"],desc:"Components, props, state, hooks and forms.",tasks:["Build a searchable product list with useState and useEffect","Build a form with validation"]},
+ {id:"node-apis",title:"Node.js & REST APIs",track:"fullstack",diff:"Intermediate",mins:150,pre:["javascript"],desc:"HTTP, routing, validation and error handling.",tasks:["Build a CRUD REST API with validation","Add pagination and filtering"]},
+ {id:"nextjs",title:"Next.js App Router",track:"fullstack",diff:"Intermediate",mins:180,pre:["react","typescript"],desc:"Routing, server components, data fetching and deployment.",tasks:["Build a blog with dynamic routes","Add loading and error states"]},
+ {id:"databases-sql",title:"Databases & SQL",track:"fullstack",diff:"Intermediate",mins:150,pre:["node-apis"],desc:"Tables, joins, indexes, migrations and ORM basics.",tasks:["Design a schema for a shop and write 10 queries","Add indexes and explain a slow query"]},
+ {id:"auth-security",title:"Authentication & Web Security",track:"fullstack",diff:"Advanced",mins:150,pre:["node-apis","databases-sql"],desc:"Sessions, JWT, password hashing, CORS and OWASP basics.",tasks:["Implement login with hashed passwords","Protect an API route with a token"]},
+ {id:"deployment",title:"Deployment & DevOps Basics",track:"fullstack",diff:"Advanced",mins:120,pre:["nextjs","auth-security"],desc:"Environment variables, builds, hosting and CI basics.",tasks:["Deploy a full-stack app with environment variables","Add a health-check endpoint"]}
+];
+var RESOURCES = {
+ "programming-basics":[["Python Tutorial","https://docs.python.org/3/tutorial/","Reading","Beginner","Python.org"],["Big-O Notation Explained","https://www.geeksforgeeks.org/analysis-of-algorithms/","Reading","Beginner","GeeksforGeeks"]],
+ "arrays-strings":[["LeetCode Problemset","https://leetcode.com/problemset/","Hands-on Coding","Beginner","LeetCode"],["Arrays in Data Structures","https://www.geeksforgeeks.org/array-data-structure/","Reading","Beginner","GeeksforGeeks"]],
+ "hashing":[["Hashing Data Structure","https://www.geeksforgeeks.org/hashing-data-structure/","Reading","Beginner","GeeksforGeeks"],["NeetCode Practice Roadmap","https://neetcode.io/practice","Hands-on Coding","Beginner","NeetCode"]],
+ "linked-lists":[["Linked List Data Structure","https://www.geeksforgeeks.org/data-structures/linked-list/","Reading","Intermediate","GeeksforGeeks"],["freeCodeCamp Learn Platform","https://www.freecodecamp.org/learn/","Video","Intermediate","freeCodeCamp"]],
+ "stacks-queues":[["Stack Data Structure","https://www.geeksforgeeks.org/stack-data-structure/","Reading","Intermediate","GeeksforGeeks"],["Queue Data Structure","https://www.geeksforgeeks.org/queue-data-structure/","Reading","Intermediate","GeeksforGeeks"]],
+ "sorting-searching":[["Sorting Algorithms","https://www.geeksforgeeks.org/sorting-algorithms/","Reading","Intermediate","GeeksforGeeks"],["Binary Search","https://www.geeksforgeeks.org/binary-search/","Reading","Intermediate","GeeksforGeeks"]],
+ "trees":[["Binary Tree Data Structure","https://www.geeksforgeeks.org/binary-tree-data-structure/","Reading","Intermediate","GeeksforGeeks"],["LeetCode Problemset","https://leetcode.com/problemset/","Hands-on Coding","Intermediate","LeetCode"]],
+ "graphs":[["Graph Data Structure & Algorithms","https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/","Reading","Advanced","GeeksforGeeks"],["NeetCode Practice Roadmap","https://neetcode.io/practice","Hands-on Coding","Advanced","NeetCode"]],
+ "dynamic-programming":[["Dynamic Programming Tutorial","https://www.geeksforgeeks.org/dynamic-programming/","Reading","Advanced","GeeksforGeeks"],["LeetCode Problemset","https://leetcode.com/problemset/","Hands-on Coding","Advanced","LeetCode"]],
+ "html-css":[["MDN: Learn Web Development","https://developer.mozilla.org/en-US/docs/Learn","Reading","Beginner","MDN"],["freeCodeCamp: Responsive Web Design","https://www.freecodecamp.org/learn/2022/responsive-web-design/","Hands-on Coding","Beginner","freeCodeCamp"]],
+ "javascript":[["MDN: JavaScript Guide","https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide","Reading","Beginner","MDN"],["The Modern JavaScript Tutorial","https://javascript.info/","Reading","Beginner","javascript.info"]],
+ "typescript":[["TypeScript Handbook","https://www.typescriptlang.org/docs/handbook/intro.html","Reading","Intermediate","TypeScript.org"],["TypeScript for JavaScript Programmers","https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html","Reading","Beginner","TypeScript.org"]],
+ "react":[["React Documentation: Learn React","https://react.dev/learn","Reading","Intermediate","react.dev"],["freeCodeCamp: Front End Development Libraries","https://www.freecodecamp.org/learn/front-end-development-libraries/","Hands-on Coding","Intermediate","freeCodeCamp"]],
+ "nextjs":[["Next.js Documentation","https://nextjs.org/docs","Reading","Intermediate","nextjs.org"],["Next.js Learn Course","https://nextjs.org/learn","Hands-on Coding","Intermediate","nextjs.org"]],
+ "node-apis":[["Node.js Documentation","https://nodejs.org/en/docs","Reading","Intermediate","nodejs.org"],["MDN: HTTP Overview","https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview","Reading","Beginner","MDN"]],
+ "databases-sql":[["PostgreSQL Documentation","https://www.postgresql.org/docs/","Reading","Intermediate","postgresql.org"],["freeCodeCamp: Relational Database","https://www.freecodecamp.org/learn/relational-database/","Hands-on Coding","Intermediate","freeCodeCamp"]],
+ "auth-security":[["OWASP Top 10","https://owasp.org/www-project-top-ten/","Reading","Advanced","OWASP"],["MDN: Web Security","https://developer.mozilla.org/en-US/docs/Web/Security","Reading","Intermediate","MDN"]],
+ "deployment":[["Next.js: Deploying","https://nextjs.org/docs/app/building-your-application/deploying","Reading","Advanced","nextjs.org"],["GitHub Actions Documentation","https://docs.github.com/en/actions","Reading","Intermediate","GitHub Docs"]]
+};
+/* questions: [question, options, correctIndex, subConcept, explanation] */
+var QUESTIONS = {
+ "programming-basics":[
+  ["What is the time complexity of accessing an array element by index?",["O(n)","O(1)","O(log n)","O(n^2)"],1,"Big-O basics","Index access jumps straight to the memory slot, so it is constant time O(1)."],
+  ["A loop running n times with a nested loop running n times is:",["O(n)","O(2n)","O(n^2)","O(log n)"],2,"Nested loops","The inner loop runs n times for each of the n outer iterations: n x n = O(n^2)."],
+  ["Which is a correct function definition in Python?",["def add(a, b): return a + b","function add(a, b) {}","add(a, b) => a + b","fn add(a, b) -> a + b"],0,"Functions","Python defines functions with the def keyword followed by parameters and a colon."]],
+ "arrays-strings":[
+  ["Two-pointer technique is most useful when the array is:",["Random","Sorted","Very small","All equal"],1,"Two pointers","Sorted order lets you move pointers inward based on comparisons, giving O(n) solutions."],
+  ["Sliding window solves which type of problem efficiently?",["Subarray with a condition","Graph traversal","Tree height","Sorting"],0,"Sliding window","A moving window tracks a subarray condition in one pass instead of re-scanning."],
+  ["Reversing a string in place needs:",["O(n) extra space","Two pointers swapping ends","A hash map","Recursion only"],1,"In-place operations","Swap characters from both ends moving inward — no extra array needed."]],
+ "hashing":[
+  ["Average lookup time in a hash map is:",["O(n)","O(log n)","O(1)","O(n^2)"],2,"Hash map complexity","Hashing maps a key directly to a bucket, so average lookup is constant time."],
+  ["To check if two strings are anagrams, the cleanest approach is:",["Sort both","Frequency count with a hash map","Nested loops","Binary search"],1,"Frequency counting","Count character frequencies in one pass and compare — O(n) time."],
+  ["A hash set is best for:",["Ordered traversal","Fast membership checks","Range queries","Sorting"],1,"Sets","Sets answer 'have I seen this?' in average O(1) time."]],
+ "linked-lists":[
+  ["Accessing the k-th node of a singly linked list takes:",["O(1)","O(k)","O(log k)","O(k^2)"],1,"Traversal cost","There is no index access; you must walk node by node from the head."],
+  ["Floyd's cycle detection uses:",["A hash set only","Fast and slow pointers","Binary search","A stack"],1,"Fast-slow pointers","If a cycle exists, the fast pointer eventually laps the slow pointer."],
+  ["Inserting at the head of a linked list is:",["O(n)","O(1)","O(log n)","O(n^2)"],1,"Insertion","Only the head pointer changes, so head insertion is constant time."]],
+ "stacks-queues":[
+  ["A stack follows which order?",["FIFO","LIFO","Priority","Random"],1,"Stack order","Last In, First Out — like a stack of plates."],
+  ["Valid Parentheses is solved with:",["A queue","A stack","A hash map only","Sorting"],1,"Bracket matching","Push opening brackets; each closing bracket must match the top of the stack."],
+  ["BFS uses which structure?",["Stack","Queue","Heap only","Linked list only"],1,"BFS queue","A queue processes nodes level by level, which is exactly BFS order."]],
+ "sorting-searching":[
+  ["Binary search requires the array to be:",["Random","Sorted","Small","Unique only"],1,"Binary search precondition","Halving only works when order tells you which half to discard."],
+  ["Average time complexity of quicksort is:",["O(n)","O(n log n)","O(n^2)","O(log n)"],1,"Quicksort","Balanced partitions give O(n log n) on average; O(n^2) is the worst case."],
+  ["Merge sort extra space complexity is:",["O(1)","O(log n)","O(n)","O(n^2)"],2,"Merge sort space","Merging needs a temporary array proportional to the input size."]],
+ "trees":[
+  ["Inorder traversal of a BST gives:",["Random order","Sorted order","Reverse level order","Only leaves"],1,"BST inorder","Left subtree, root, right subtree visits BST keys in ascending order."],
+  ["Height of a balanced BST with n nodes is about:",["O(n)","O(log n)","O(1)","O(n^2)"],1,"Tree height","Each level roughly doubles capacity, so height grows logarithmically."],
+  ["Which traversal visits root before children?",["Inorder","Postorder","Preorder","Level order only"],2,"Traversals","Preorder means root first, then left and right subtrees."]],
+ "graphs":[
+  ["BFS finds the shortest path in:",["Weighted graphs","Unweighted graphs","Trees only","Complete graphs only"],1,"BFS shortest path","BFS expands level by level, so first arrival is via fewest edges."],
+  ["Topological sort works on:",["Any graph","Directed acyclic graphs","Undirected graphs","Complete graphs"],1,"Topological sort","Ordering dependencies requires direction and no cycles — a DAG."],
+  ["Dijkstra's algorithm requires:",["Negative edges","Non-negative edge weights","A tree","Sorted nodes"],1,"Dijkstra","Negative weights break Dijkstra's greedy guarantee; use Bellman-Ford instead."]],
+ "dynamic-programming":[
+  ["DP applies when a problem has:",["Overlapping subproblems","No subproblems","Only greedy choice","Random input"],0,"DP conditions","DP wins by solving each overlapping subproblem once and reusing it."],
+  ["Memoisation is:",["Bottom-up table filling","Top-down recursion with caching","Greedy choice","Divide and conquer only"],1,"Memoisation","Memoisation caches recursive results; tabulation is the bottom-up version."],
+  ["Coin Change (minimum coins) is a classic:",["Greedy problem","DP problem","Graph problem only","Sorting problem"],1,"Classic DP","Greedy fails on some coin systems; DP checks all combinations optimally."]],
+ "html-css":[
+  ["Which CSS layout is one-dimensional?",["Grid","Flexbox","Float","Table"],1,"Flexbox vs Grid","Flexbox lays out along one axis; Grid handles rows and columns together."],
+  ["Semantic HTML helps with:",["Only colours","Accessibility and SEO","Faster servers","Databases"],1,"Semantic HTML","Meaningful tags help screen readers and search engines understand content."],
+  ["A media query is used for:",["Databases","Responsive design","Animations only","Forms"],1,"Media queries","Media queries apply styles based on viewport size and device features."]],
+ "javascript":[
+  ["Which keyword declares a block-scoped constant?",["var","let","const","static"],2,"Variables","const is block-scoped and cannot be reassigned."],
+  ["fetch() returns:",["A string","A Promise","An array","A DOM node"],1,"Fetch and promises","fetch is asynchronous and returns a Promise that resolves to a Response."],
+  ["Array.map returns:",["The same array mutated","A new array","A number","Undefined"],1,"Array methods","map builds a new array without mutating the original."]],
+ "typescript":[
+  ["TypeScript mainly adds:",["Runtime speed","Static types","A database","CSS"],1,"TypeScript purpose","TypeScript adds compile-time type checking on top of JavaScript."],
+  ["An interface is used to:",["Style components","Describe object shapes","Fetch data","Route pages"],1,"Interfaces","Interfaces declare the shape an object must follow."],
+  ["The 'unknown' type is safer than 'any' because:",["It is faster","It forces type checking before use","It disables types","It is shorter"],1,"unknown vs any","unknown requires narrowing before use; any silently opts out of checking."]],
+ "react":[
+  ["React state updates should be:",["Mutated directly","Done via the setter with a new value","Done in render","Global only"],1,"State updates","React re-renders when the setter receives a new value; mutation is not detected."],
+  ["useEffect runs:",["During render","After render for side effects","Only on unmount","In CSS"],1,"useEffect","Effects run after paint for fetching, subscriptions and similar side effects."],
+  ["Keys in lists help React:",["Style items","Identify changed items","Fetch data","Route pages"],1,"List keys","Stable keys let React match list items across renders efficiently."]],
+ "nextjs":[
+  ["In the App Router, a folder with page.tsx creates:",["An API","A route","A database table","A CSS file"],1,"App Router","Each folder segment with a page file becomes a URL route."],
+  ["Server Components run:",["In the browser","On the server","In CSS","Only in tests"],1,"Server components","They render on the server and ship no component JavaScript to the browser."],
+  ["Dynamic route segment syntax is:",["(id)","[id]","{id}",":id"],1,"Dynamic routes","Square brackets mark a dynamic segment like app/blog/[id]."]],
+ "node-apis":[
+  ["Which HTTP method is used to create a resource?",["GET","POST","DELETE","HEAD"],1,"HTTP methods","POST creates a new resource; GET reads, DELETE removes."],
+  ["A 404 status means:",["Server error","Not found","Created","Redirect"],1,"Status codes","404 is the standard 'resource not found' response."],
+  ["Request validation should happen:",["Only in the frontend","On the server as well","Never","In CSS"],1,"Validation","Frontend checks can be bypassed, so the server must validate too."]],
+ "databases-sql":[
+  ["A JOIN combines rows based on:",["Random matching","A related column","Row order only","Alphabetical order"],1,"Joins","Joins match rows through related columns such as foreign keys."],
+  ["An index mainly improves:",["Write speed always","Read/query speed","Disk size","Backups"],1,"Indexes","Indexes speed up lookups at the cost of extra storage and slower writes."],
+  ["A primary key must be:",["Nullable","Unique and not null","Text only","Duplicated"],1,"Primary keys","A primary key uniquely identifies each row and cannot be null."]],
+ "auth-security":[
+  ["Passwords should be stored:",["In plain text","Hashed with a strong algorithm","Encrypted with the username","In cookies"],1,"Password storage","Use a slow salted hash such as bcrypt or Argon2 — never plain text."],
+  ["JWT is commonly used for:",["Styling","Stateless authentication tokens","Databases","Images"],1,"JWT","A signed token lets servers verify identity without session storage."],
+  ["CORS controls:",["Database access","Which origins may call an API from a browser","Password strength","Routing"],1,"CORS","CORS headers tell browsers which origins are allowed to read responses."]],
+ "deployment":[
+  ["Environment variables are used for:",["CSS colours","Secrets and configuration","HTML structure","Fonts"],1,"Env vars","Config and secrets stay outside code and differ per environment."],
+  ["A health-check endpoint helps:",["Design","Monitoring whether the app is up","SEO","Animations"],1,"Health checks","Load balancers and monitors poll it to confirm the app is alive."],
+  ["CI mainly automates:",["Design","Builds and tests on each change","Marketing","Backups only"],1,"CI basics","Continuous Integration builds and tests every push automatically."]]
+};
+/* ============ State (saved in this browser only) ============ */
+var STORE_KEY = "ai-learning-path-v1";
+var state = loadState();
+function defaultState(){return {theme:"light",profile:null,mastery:{},assessed:{},lastQuiz:{},weak:{},planDone:{},streak:0,lastStreakDate:"",diagnosticScore:null};}
+function loadState(){
+  try{var raw=localStorage.getItem(STORE_KEY);if(raw){var s=JSON.parse(raw);var d=defaultState();for(var k in d){if(s[k]===undefined)s[k]=d[k];}return s;}}catch(e){}
+  return defaultState();
+}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function topicById(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
+function trackTopics(track){return TOPICS.filter(function(t){return t.track===track;});}
+function masteryOf(id){return state.mastery[id]||0;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+var ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+ target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>',
+ flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22c4 0 7-2.9 7-6.8 0-3-1.8-5.2-3.4-7C14 6.4 13 4.6 13 2c-3 2-5 4.6-5 7.5 0 1 .2 1.9.6 2.7C7.6 11.4 7 10.2 7 8.5c-1.2 1.5-2 3.4-2 5.7C5 19.1 8 22 12 22z"/></svg>',
+ ext:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>',
+ lock:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+var NAV=[["home","Home",ICONS.home],["dashboard","Dashboard",ICONS.dash],["catalog","Catalog",ICONS.book]];
+var currentView="home";
+var quizTimer=null;
+function renderNav(){
+  document.getElementById("topNav").innerHTML=NAV.map(function(n){
+    return '<button data-nav="'+n[0]+'" class="'+(currentView===n[0]?"active":"")+'">'+n[1]+'</button>';}).join("");
+  document.getElementById("bottomNav").innerHTML=NAV.map(function(n){
+    return '<button data-nav="'+n[0]+'" class="'+(currentView===n[0]?"active":"")+'">'+n[2]+n[1]+'</button>';}).join("");
+  document.getElementById("themeBtn").innerHTML=state.theme==="dark"?ICONS.sun:ICONS.moon;
+}
+function applyTheme(){document.documentElement.setAttribute("data-theme",state.theme);renderNav();}
+document.getElementById("themeBtn").addEventListener("click",function(){
+  state.theme=state.theme==="dark"?"light":"dark";saveState();applyTheme();
+});
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-nav]");
+  if(el){go(el.getAttribute("data-nav"));}
+});
+function go(view,arg){
+  if(quizTimer){clearInterval(quizTimer);quizTimer=null;}
+  currentView=view;renderNav();
+  var app=document.getElementById("app");
+  if(view==="home")app.innerHTML=viewHome();
+  else if(view==="onboarding"){app.innerHTML=viewOnboarding();bindOnboarding();}
+  else if(view==="diagnostic")startDiagnostic();
+  else if(view==="dashboard")app.innerHTML=viewDashboard();
+  else if(view==="learn"){app.innerHTML=viewLearn(arg);bindLearn(arg);}
+  else if(view==="catalog"){app.innerHTML=viewCatalog();bindCatalog();}
+  window.scrollTo({top:0,behavior:"smooth"});
+  bindCommon();
+}
+function bindCommon(){
+  var start=document.getElementById("startBtn");
+  if(start)start.addEventListener("click",function(){go(state.profile?"dashboard":"onboarding");});
+  var retake=document.getElementById("retakeBtn");
+  if(retake)retake.addEventListener("click",function(){go("onboarding");});
+  var reset=document.getElementById("resetBtn");
+  if(reset)reset.addEventListener("click",function(){
+    var theme=state.theme;state=defaultState();state.theme=theme;saveState();go("home");
+  });
+  document.querySelectorAll("[data-learn]").forEach(function(b){
+    b.addEventListener("click",function(){go("learn",b.getAttribute("data-learn"));});
+  });
+  document.querySelectorAll("[data-plan]").forEach(function(b){
+    b.addEventListener("click",function(){togglePlan(parseInt(b.getAttribute("data-plan"),10));});
+  });
+}
+function diffChip(d){
+  var cls=d==="Beginner"?"teal":(d==="Intermediate"?"amber":"rose");
+  return '<span class="chip '+cls+'">'+d+'</span>';
+}
+function resLinks(topicId,limit){
+  var list=(RESOURCES[topicId]||[]).slice();
+  if(state.profile){
+    var pref=state.profile.format;
+    list.sort(function(a,b){return (b[2]===pref?1:0)-(a[2]===pref?1:0);});
+  }
+  if(limit)list=list.slice(0,limit);
+  return list.map(function(r){
+    return '<a href="'+r[1]+'" target="_blank" rel="noopener">'+esc(r[0])+' · '+esc(r[4])+' '+ICONS.ext+'</a>';
+  }).join("");
+}
+/* ============ Recommendation engine (rule-based, prerequisite-first) ============ */
+function isUnlocked(topic){
+  return topic.pre.every(function(p){return masteryOf(p)>=60;});
+}
+function topicStatus(topic){
+  if(!isUnlocked(topic))return "Locked";
+  var m=masteryOf(topic.id);
+  if(m>=80)return "Mastered";
+  if(m>=60)return "Strong";
+  if(m>0)return "In progress";
+  return "Ready";
+}
+function roadmap(track){
+  var topics=trackTopics(track).slice();
+  function rank(t){
+    var s=topicStatus(t);
+    if(s==="Ready"||s==="In progress")return 0;
+    if(s==="Strong")return 1;
+    if(s==="Locked")return 2;
+    return 3;
+  }
+  topics.sort(function(a,b){
+    var ra=rank(a),rb=rank(b);
+    if(ra!==rb)return ra-rb;
+    if(ra===0)return masteryOf(a.id)-masteryOf(b.id);
+    return TOPICS.indexOf(a)-TOPICS.indexOf(b);
+  });
+  return topics;
+}
+function nextTopic(track){
+  var r=roadmap(track);
+  for(var i=0;i<r.length;i++){var s=topicStatus(r[i]);if(s==="Ready"||s==="In progress")return r[i];}
+  return null;
+}
+function whyNow(topic){
+  var m=masteryOf(topic.id),s=topicStatus(topic);
+  if(s==="Locked"){
+    var blockers=topic.pre.filter(function(p){return masteryOf(p)<60;})
+      .map(function(p){return topicById(p).title+" ("+masteryOf(p)+"%)";}).join(", ");
+    return "Locked by the prerequisite-first rule — reach 60% mastery in "+blockers+" first, so this topic never feels like a jump.";
+  }
+  if(s==="Mastered")return "Mastered at "+m+"%. It now unlocks the topics that depend on it; revisit only through spaced revision.";
+  if(s==="Strong")return "At "+m+"% you have crossed the 60% gate, so dependent topics are unlocked. One more quiz can push this to full mastery.";
+  if(m>0)return "Your weakest unlocked topic at "+m+"% mastery — closing this gap now keeps every later topic easier. This is your zone of proximal development.";
+  var preNames=topic.pre.map(function(p){return topicById(p).title;}).join(" and ");
+  return topic.pre.length
+    ? "Prerequisites ("+preNames+") are at 60% or above, so you are ready for this next step in the path."
+    : "This is a foundation topic with no prerequisites — the right place to start the track.";
+}
+function microPlan(){
+  var p=state.profile,mins=p.minutes;
+  var learn=Math.round(mins*0.5),practice=Math.round(mins*0.35),revise=mins-learn-practice;
+  var next=nextTopic(p.track);
+  var weak=trackTopics(p.track).filter(function(t){var m=masteryOf(t.id);return m>0&&m<60;})
+    .sort(function(a,b){return masteryOf(a.id)-masteryOf(b.id);})[0];
+  var reviseTopic=weak||trackTopics(p.track).filter(function(t){return masteryOf(t.id)>=60;})[0]||next;
+  var tasks=[];
+  if(next)tasks.push({kind:"Learn",mins:learn,topic:next.id,title:"Learn: "+next.title,sub:"Study the "+p.format.toLowerCase()+" resource matched to your preference, then skim the practice tasks."});
+  if(next)tasks.push({kind:"Practice",mins:practice,topic:next.id,title:"Practice: "+next.tasks[0],sub:"Hands-on task from the "+next.title+" workspace."});
+  if(reviseTopic)tasks.push({kind:"Revise",mins:revise,topic:reviseTopic.id,title:"Revise: "+reviseTopic.title,sub:weak?("Spaced repetition — this topic is at "+masteryOf(reviseTopic.id)+"% and due for review."):"Quick spaced-repetition recap to keep earlier learning fresh."});
+  return tasks;
+}
+function togglePlan(idx){
+  var key=todayKey();
+  if(!state.planDone[key])state.planDone[key]=[];
+  state.planDone[key][idx]=!state.planDone[key][idx];
+  var total=microPlan().length;
+  var doneCount=state.planDone[key].filter(Boolean).length;
+  if(doneCount===total&&state.lastStreakDate!==key){
+    var y=new Date();y.setDate(y.getDate()-1);
+    var yKey=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+    state.streak=(state.lastStreakDate===yKey)?state.streak+1:1;
+    state.lastStreakDate=key;
+  }
+  saveState();go("dashboard");
+}
+/* ============ Home / landing ============ */
+function viewHome(){
+  var hasProfile=!!state.profile;
+  var dsa=trackTopics("dsa"),fs=trackTopics("fullstack");
+  function topicChips(list){return list.map(function(t){return '<span class="chip">'+esc(t.title)+'</span>';}).join("");}
+  return ''
+  +'<section class="hero"><div class="hero-in"><div>'
+  +'<span class="eyebrow"><span class="dot"></span>Open demo — no login, works for everyone</span>'
+  +'<h1>Learn in the right order, <span class="grad">at your pace.</span></h1>'
+  +'<p class="lead">An AI-powered personalized learning recommendation system that diagnoses your strengths and gaps, then builds a prerequisite-first study path — with a daily micro-plan that fits your exact time budget.</p>'
+  +'<div class="cta-row"><button class="btn" id="startBtn">'+(hasProfile?"Continue my path":"Start my free diagnostic")+'</button>'
+  +'<button class="btn ghost" data-nav="catalog">Explore the catalog</button></div>'
+  +'<div class="hero-stats"><div><b>2</b><span>Skill tracks</span></div><div><b>18</b><span>Linked topics</span></div><div><b>36</b><span>Curated resources</span></div><div><b>8</b><span>Diagnostic questions</span></div></div>'
+  +'</div><div class="preview" aria-label="Example learning path preview">'
+  +'<h3>How your path adapts</h3><p class="sub">An example flow — your real path is built only from your own answers.</p>'
+  +'<div class="path-step"><span class="step-dot done">'+ICONS.check+'</span><div style="flex:1"><b>Arrays &amp; Strings</b><span>Mastery 82% — prerequisites cleared</span><div class="meter"><i style="width:82%"></i></div></div></div>'
+  +'<div class="path-step"><span class="step-dot">2</span><div style="flex:1"><b>Hashing &amp; Hash Maps</b><span>Recommended next — weakest unlocked topic</span><div class="meter"><i style="width:45%"></i></div></div></div>'
+  +'<div class="path-step"><span class="step-dot lock">'+ICONS.lock+'</span><div style="flex:1"><b>Trees &amp; BST</b><span>Locked until prerequisites reach 60%</span><div class="meter"><i style="width:0%"></i></div></div></div>'
+  +'</div></div></section>'
+  +'<div class="wrap">'
+  +'<section class="block"><div class="section-head"><h2>How it works</h2><p>Three steps, fully in your browser. Your progress is saved on this device, so you can close the tab and come back.</p></div>'
+  +'<div class="grid3">'
+  +'<div class="card"><div class="feat-icon fi-v">'+ICONS.target+'</div><h3>1. Adaptive diagnostic</h3><p>Answer 8 questions mapped to a prerequisite topic graph. Correct answers step the difficulty up, misses step it down — so the system finds your real level, not a guessed one.</p></div>'
+  +'<div class="card"><div class="feat-icon fi-t">'+ICONS.dash+'</div><h3>2. Personalized dashboard</h3><p>Get a learner diagnosis with strengths and critical gaps, today\'s micro-plan time-boxed to exactly your daily minutes, and a streak to keep momentum.</p></div>'
+  +'<div class="card"><div class="feat-icon fi-b">'+ICONS.book+'</div><h3>3. Closed-loop quizzes</h3><p>Study a topic, take its timed mastery quiz, and the roadmap re-ranks instantly. Weak sub-concepts are logged and resurfaced through spaced repetition.</p></div>'
+  +'</div></section>'
+  +'<section class="block"><div class="section-head"><h2>Two complete skill tracks</h2><p>18 prerequisite-linked topics and 36 curated resources from MDN, freeCodeCamp, GeeksforGeeks, NeetCode, LeetCode and official documentation — every link is real and hand-picked.</p></div>'
+  +'<div class="grid2">'
+  +'<div class="card track-card"><span class="chip violet tag">9 topics</span><h3>Data Structures &amp; Algorithms</h3><p>From Big-O basics to graphs and dynamic programming, ordered the way interviews actually build on each concept.</p><div class="topic-list">'+topicChips(dsa)+'</div></div>'
+  +'<div class="card track-card"><span class="chip teal tag">9 topics</span><h3>Full-Stack Web Development</h3><p>HTML and CSS through React, Next.js, APIs, databases, auth and deployment — the full journey to shipping real apps.</p><div class="topic-list">'+topicChips(fs)+'</div></div>'
+  +'</div></section>'
+  +'<section class="block"><div class="section-head"><h2>The recommendation rules</h2><p>The engine is deterministic and explainable — every recommendation shows why it appears now.</p></div>'
+  +'<div class="card"><div class="rules">'
+  +'<div class="rule"><span class="n">1</span><div><b>Prerequisite-first</b><span>Advanced topics stay locked until every prerequisite reaches 60% mastery.</span></div></div>'
+  +'<div class="rule"><span class="n">2</span><div><b>Zone of proximal development</b><span>Your weakest unlocked topic is recommended first — challenging, but never a leap.</span></div></div>'
+  +'<div class="rule"><span class="n">3</span><div><b>Modality matching</b><span>Resources matching your preferred format — video, hands-on coding or reading — are ranked first.</span></div></div>'
+  +'<div class="rule"><span class="n">4</span><div><b>Spaced repetition</b><span>Weak or decaying topics resurface in your daily plan before you forget them.</span></div></div>'
+  +'<div class="rule"><span class="n">5</span><div><b>Strict resource grounding</b><span>Only curated catalog resources are ever recommended. No invented links, ever.</span></div></div>'
+  +'<div class="rule"><span class="n">6</span><div><b>Honest mastery</b><span>Mastery comes only from your own quiz answers — no sample or fake learner data.</span></div></div>'
+  +'</div></div></section>'
+  +'<section class="block" style="padding-bottom:8px"><div class="banner" style="margin:0"><b>Ready to see your path?</b><p>The diagnostic takes about two minutes. Anyone with this link can open it — no account needed.</p><p style="margin-top:16px"><button class="btn" id="startBtn2" style="background:#fff;color:#6d28d9;box-shadow:none">'+(hasProfile?"Go to my dashboard":"Start the diagnostic")+'</button></p></div></section>'
+  +'</div>';
+}
+/* ============ Onboarding ============ */
+var draft={goal:"dsa",level:"Beginner",format:"Hands-on Coding",minutes:45,customTrack:"dsa"};
+var GOALS=[
+ ["dsa","DSA & Placements","Interview-ready data structures and algorithms."],
+ ["fullstack","Full-Stack Web Dev","Build and deploy complete web applications."],
+ ["ml","Machine Learning","Starts with the DSA and complexity foundations ML is built on."],
+ ["custom","Custom Goal","Pick your own starting track below."]
+];
+function goalTrack(){return draft.goal==="fullstack"?"fullstack":(draft.goal==="custom"?draft.customTrack:"dsa");}
+function viewOnboarding(){
+  function opts(list,key,cols){
+    return '<div class="opt-grid '+(cols||"")+'">'+list.map(function(o){
+      return '<button type="button" class="opt '+(draft[key]===o[0]?"sel":"")+'" data-draft="'+key+'" data-val="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>';
+    }).join("")+'</div>';
+  }
+  return '<div class="wrap view"><div class="view-head"><h2>Tell us about your goal</h2>'
+  +'<p>Four quick choices, then an 8-question adaptive diagnostic maps your strengths and gaps onto the prerequisite graph.</p></div>'
+  +'<form id="onboardForm">'
+  +'<div class="field"><span class="flabel">Target goal</span><p class="hint">What are you learning towards?</p>'
+  +opts(GOALS,"goal")
+  +(draft.goal==="custom"?'<div style="margin-top:14px">'+opts([["dsa","Start with DSA","Algorithms and problem solving first."],["fullstack","Start with Full-Stack","Web development first."]],"customTrack")+'</div>':"")
+  +(draft.goal==="ml"?'<p class="hint" style="margin-top:12px">Machine Learning builds on algorithms and complexity, so your path starts on the DSA track foundations.</p>':"")
+  +'</div>'
+  +'<div class="field"><span class="flabel">Current level</span><p class="hint">This sets where the diagnostic starts; it adapts from there.</p>'
+  +opts([["Beginner","Beginner","Just starting out or revising basics."],["Intermediate","Intermediate","Comfortable with fundamentals."],["Advanced","Advanced","Ready for hard problems."]],"level","cols3")+'</div>'
+  +'<div class="field"><span class="flabel">Preferred format</span><p class="hint">Resources in this format are ranked first in your path.</p>'
+  +opts([["Video","Video","Learn by watching guided lessons."],["Hands-on Coding","Hands-on Coding","Learn by solving and building."],["Reading","Reading","Learn from docs and articles."]],"format","cols3")+'</div>'
+  +'<div class="field"><label for="minutesRange">Daily study time</label><p class="hint">Your micro-plan will add up to exactly this many minutes every day.</p>'
+  +'<div class="range-row"><input type="range" id="minutesRange" min="15" max="180" step="5" value="'+draft.minutes+'" aria-label="Daily study minutes">'
+  +'<span class="minutes-badge" id="minutesBadge">'+draft.minutes+' min/day</span></div>'
+  +'<div class="preset-row">'+[30,45,60,90,120].map(function(m){
+      return '<button type="button" class="preset '+(draft.minutes===m?"sel":"")+'" data-minutes="'+m+'">'+m+' min</button>';}).join("")+'</div></div>'
+  +'<button class="btn" type="submit" style="width:100%;justify-content:center;padding:17px">Start the 8-question diagnostic</button>'
+  +'</form></div>';
+}
+function bindOnboarding(){
+  document.querySelectorAll("[data-draft]").forEach(function(b){
+    b.addEventListener("click",function(){
+      draft[b.getAttribute("data-draft")]=b.getAttribute("data-val");
+      document.getElementById("app").innerHTML=viewOnboarding();bindOnboarding();
+    });
+  });
+  var range=document.getElementById("minutesRange");
+  range.addEventListener("input",function(){
+    draft.minutes=parseInt(range.value,10);
+    document.getElementById("minutesBadge").textContent=draft.minutes+" min/day";
+    document.querySelectorAll("[data-minutes]").forEach(function(b){
+      b.classList.toggle("sel",parseInt(b.getAttribute("data-minutes"),10)===draft.minutes);});
+  });
+  document.querySelectorAll("[data-minutes]").forEach(function(b){
+    b.addEventListener("click",function(){
+      draft.minutes=parseInt(b.getAttribute("data-minutes"),10);
+      document.getElementById("app").innerHTML=viewOnboarding();bindOnboarding();
+    });
+  });
+  document.getElementById("onboardForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    state.profile={goal:draft.goal,track:goalTrack(),level:draft.level,format:draft.format,minutes:draft.minutes};
+    saveState();go("diagnostic");
+  });
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest("#startBtn2"))go(state.profile?"dashboard":"onboarding");
+});
+/* ============ Adaptive diagnostic ============ */
+var DIFFS=["Beginner","Intermediate","Advanced"];
+var diag=null;
+function startDiagnostic(){
+  if(!state.profile){go("onboarding");return;}
+  var startIdx=state.profile.level==="Advanced"?2:(state.profile.level==="Intermediate"?1:0);
+  diag={step:0,target:startIdx,usedTopics:{},usedQ:{},answers:[],current:null,selected:null,revealed:false};
+  nextDiagQuestion();renderDiag();
+}
+function pickDiagQuestion(){
+  var track=state.profile.track;
+  var pool=[];
+  trackTopics(track).forEach(function(t){
+    QUESTIONS[t.id].forEach(function(q,qi){
+      pool.push({topic:t,qi:qi,q:q,diffIdx:DIFFS.indexOf(t.diff)});
+    });
+  });
+  pool=pool.filter(function(c){return !diag.usedQ[c.topic.id+":"+c.qi];});
+  pool.sort(function(a,b){
+    var da=Math.abs(a.diffIdx-diag.target),db=Math.abs(b.diffIdx-diag.target);
+    if(da!==db)return da-db;
+    var ua=diag.usedTopics[a.topic.id]?1:0,ub=diag.usedTopics[b.topic.id]?1:0;
+    if(ua!==ub)return ua-ub;
+    return TOPICS.indexOf(a.topic)-TOPICS.indexOf(b.topic);
+  });
+  return pool[0];
+}
+function nextDiagQuestion(){
+  diag.current=pickDiagQuestion();diag.selected=null;diag.revealed=false;
+}
+function renderDiag(){
+  var c=diag.current,q=c.q;
+  var pct=Math.round((diag.step/8)*100);
+  var html='<div class="wrap view"><div class="q-card">'
+  +'<div class="view-head" style="margin-bottom:18px"><h2>Adaptive diagnostic</h2>'
+  +'<p>Question '+(diag.step+1)+' of 8 · '+TRACKS[state.profile.track].name+'. Difficulty adapts after every answer.</p></div>'
+  +'<div class="progress-track" style="margin-bottom:22px"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="card"><div class="q-meta"><span class="chip violet">'+esc(c.topic.title)+'</span>'+diffChip(c.topic.diff)
+  +'<span class="chip">'+esc(q[3])+'</span><span class="spacer"></span><span class="chip teal">Score so far: '+diag.answers.filter(function(a){return a.correct;}).length+'/'+diag.answers.length+'</span></div>'
+  +'<p class="q-text">'+esc(q[0])+'</p>'
+  +q[1].map(function(opt,i){
+    var cls="answer";
+    if(diag.revealed&&i===q[2])cls+=" correct";
+    else if(diag.revealed&&i===diag.selected)cls+=" wrong";
+    else if(diag.selected===i)cls+=" sel";
+    return '<button type="button" class="'+cls+'" data-answer="'+i+'" '+(diag.revealed?"disabled":"")+'><span class="letter">'+"ABCD"[i]+'</span>'+esc(opt)+'</button>';
+  }).join("");
+  if(diag.revealed){
+    var ok=diag.selected===q[2];
+    var nextDiff=DIFFS[Math.max(0,Math.min(2,diag.target+(ok?1:-1)))];
+    html+='<div class="feedback '+(ok?"ok":"bad")+'">'+(ok?"Correct — stepping difficulty up to "+nextDiff+".":"Not quite — stepping difficulty down to "+nextDiff+" to find your foundation.")
+    +'<p>'+esc(q[4])+'</p></div>'
+    +'<button class="btn" id="diagNext" style="width:100%;justify-content:center">'+(diag.step===7?"See my personalized dashboard":"Next question")+'</button>';
+  }else{
+    html+='<button class="btn" id="diagCheck" style="width:100%;justify-content:center" '+(diag.selected===null?"disabled":"")+'>Check answer</button>';
+  }
+  html+='</div></div></div>';
+  document.getElementById("app").innerHTML=html;
+  document.querySelectorAll("[data-answer]").forEach(function(b){
+    b.addEventListener("click",function(){diag.selected=parseInt(b.getAttribute("data-answer"),10);renderDiag();});
+  });
+  var check=document.getElementById("diagCheck");
+  if(check)check.addEventListener("click",function(){
+    var ok=diag.selected===diag.current.q[2];
+    diag.answers.push({topic:diag.current.topic.id,correct:ok,sub:diag.current.q[3]});
+    diag.usedTopics[diag.current.topic.id]=true;
+    diag.usedQ[diag.current.topic.id+":"+diag.current.qi]=true;
+    diag.revealed=true;renderDiag();
+  });
+  var next=document.getElementById("diagNext");
+  if(next)next.addEventListener("click",function(){
+    var last=diag.answers[diag.answers.length-1];
+    diag.target=Math.max(0,Math.min(2,diag.target+(last.correct?1:-1)));
+    diag.step++;
+    if(diag.step>=8){finishDiagnostic();}
+    else{nextDiagQuestion();renderDiag();window.scrollTo({top:0,behavior:"smooth"});}
+  });
+}
+function finishDiagnostic(){
+  state.mastery={};state.assessed={};state.weak={};
+  diag.answers.forEach(function(a){
+    state.assessed[a.topic]=true;
+    state.mastery[a.topic]=a.correct?65:20;
+    if(!a.correct)state.weak[a.topic]=[a.sub];
+  });
+  state.diagnosticScore=diag.answers.filter(function(a){return a.correct;}).length;
+  saveState();go("dashboard");
+}
+/* ============ Dashboard ============ */
+function barColor(m){return m>=80?"#059669":(m>=60?"#0d9488":(m>=35?"#d97706":"#e11d48"));}
+function viewDashboard(){
+  if(!state.profile){
+    return '<div class="wrap view"><div class="card result-hero"><h2 style="margin-bottom:10px">Your dashboard is waiting</h2>'
+    +'<p class="empty" style="margin-bottom:22px">Complete the short onboarding and 8-question diagnostic first — your diagnosis, micro-plan and roadmap are built from your own answers.</p>'
+    +'<button class="btn" data-nav="onboarding">Start onboarding</button></div></div>';
+  }
+  var p=state.profile,topics=trackTopics(p.track);
+  var assessed=topics.filter(function(t){return state.assessed[t.id];});
+  var strengths=assessed.filter(function(t){return masteryOf(t.id)>=60;});
+  var gaps=assessed.filter(function(t){return masteryOf(t.id)<60;})
+    .sort(function(a,b){return masteryOf(a.id)-masteryOf(b.id);});
+  var masteredCount=topics.filter(function(t){return masteryOf(t.id)>=60;}).length;
+  var avg=topics.length?Math.round(topics.reduce(function(s,t){return s+masteryOf(t.id);},0)/topics.length):0;
+  var plan=microPlan();
+  var doneArr=state.planDone[todayKey()]||[];
+  var doneCount=plan.filter(function(_,i){return doneArr[i];}).length;
+  var pace=p.minutes>=90?"Intensive — one topic every 2–3 days at this pace."
+    :(p.minutes>=45?"Steady — roughly one topic per week with daily practice."
+    :"Light and consistent — small daily wins, one topic every 1–2 weeks.");
+  var levelSummary=state.diagnosticScore===null?""
+    :"Diagnostic score "+state.diagnosticScore+"/8 · "+p.level+" start · "+p.format+" format preferred.";
+  var road=roadmap(p.track);
+  var next=nextTopic(p.track);
+  var alerts=topics.filter(function(t){var m=masteryOf(t.id);return m>0&&m<60;})
+    .sort(function(a,b){return masteryOf(a.id)-masteryOf(b.id);});
+  var html='<div class="wrap view"><div class="view-head"><h2>Your learning dashboard</h2>'
+  +'<p>'+esc(TRACKS[p.track].name)+' · Goal: '+esc({dsa:"DSA & Placements",fullstack:"Full-Stack Web Dev",ml:"Machine Learning",custom:"Custom"}[p.goal])+' · '+p.minutes+' min/day</p></div>';
+  if(state.diagnosticScore!==null&&next){
+    html+='<div class="banner"><b>Diagnosis complete — start with '+esc(next.title)+'</b>'
+    +'<p>'+esc(levelSummary)+' Your roadmap below is already re-ranked around your gaps.</p></div>';
+  }
+  html+='<div class="kpi-row">'
+  +'<div class="kpi"><b>'+avg+'%</b><span>Average mastery</span></div>'
+  +'<div class="kpi"><b>'+masteredCount+' / '+topics.length+'</b><span>Topics past the 60% gate</span></div>'
+  +'<div class="kpi"><b>'+p.minutes+' min</b><span>Daily time budget</span></div>'
+  +'<div class="kpi"><b>'+state.streak+' day'+(state.streak===1?"":"s")+'</b><span>Study streak</span></div></div>'
+  +'<div class="dash-grid"><div class="stack">'
+  /* diagnosis */
+  +'<div class="card"><div class="card-title"><h3>Learner diagnosis</h3><span class="chip violet">'+esc(p.level)+'</span></div>'
+  +'<ul class="diag-list">'
+  +(strengths.length?strengths.map(function(t){
+      return '<li><span class="ic g">'+ICONS.check+'</span><div><b>Strength: '+esc(t.title)+'</b> — '+masteryOf(t.id)+'% mastery. Dependent topics are unlocked.</div></li>';}).join("")
+    :'<li><span class="ic v">i</span><div>No topic has crossed 60% yet — that is exactly what your first micro-plan is for.</div></li>')
+  +(gaps.length?gaps.map(function(t){
+      var weak=(state.weak[t.id]||[]).join(", ");
+      return '<li><span class="ic r">!</span><div><b>Critical gap: '+esc(t.title)+'</b> — '+masteryOf(t.id)+'% mastery'+(weak?'. Weak sub-concept: '+esc(weak):"")+'. Topics depending on it stay locked.</div></li>';}).join("")
+    :'<li><span class="ic g">'+ICONS.check+'</span><div>No critical prerequisite gaps in the assessed topics.</div></li>')
+  +'<li><span class="ic v">→</span><div><b>Recommended pace:</b> '+pace+'</div></li>'
+  +'</ul></div>'
+  /* micro plan */
+  +'<div class="card"><div class="card-title"><h3>Today\'s micro-plan</h3><span class="chip teal">'+doneCount+'/'+plan.length+' done · '+p.minutes+' min total</span></div>'
+  +plan.map(function(t,i){
+      return '<button type="button" class="plan-task '+(doneArr[i]?"done":"")+'" data-plan="'+i+'" aria-pressed="'+!!doneArr[i]+'">'
+      +'<span class="box">'+(doneArr[i]?ICONS.check:"")+'</span>'
+      +'<span><span class="chip violet" style="margin-bottom:5px">'+t.kind+'</span><span class="pt-title">'+esc(t.title)+'</span><span class="pt-sub">'+esc(t.sub)+'</span></span>'
+      +'<span class="pt-min">'+t.mins+' min</span></button>';
+    }).join("")
+  +'<p class="empty">'+(doneCount===plan.length&&plan.length?"All tasks complete — streak updated. Come back tomorrow for a fresh plan.":"Tap a task to mark it complete. Finishing all "+plan.length+" keeps your streak alive.")+'</p></div>'
+  /* roadmap */
+  +'<div class="card"><div class="card-title"><h3>Adaptive roadmap</h3><span class="chip">Prerequisite-first · 60% gate</span></div>'
+  +road.map(function(t,i){
+      var s=topicStatus(t),m=masteryOf(t.id),isNext=next&&t.id===next.id;
+      var statusChip=s==="Locked"?'<span class="chip rose">'+ICONS.lock+' Locked</span>'
+        :(s==="Mastered"?'<span class="chip green">Mastered</span>'
+        :(isNext?'<span class="chip violet">Recommended next</span>':'<span class="chip teal">'+s+'</span>'));
+      var resType=(RESOURCES[t.id]||[]).map(function(r){return r[2];})
+        .filter(function(v,idx,arr){return arr.indexOf(v)===idx;}).join(" + ");
+      return '<div class="road-step '+(isNext?"next":"")+(s==="Locked"?" locked":"")+'">'
+      +'<span class="road-num">'+(s==="Locked"?ICONS.lock:(i+1))+'</span>'
+      +'<div class="road-body"><h4>'+esc(t.title)+'</h4><p class="why">'+esc(whyNow(t))+'</p>'
+      +'<div class="meta-row">'+statusChip+diffChip(t.diff)+'<span class="chip">~'+t.mins+' min</span><span class="chip">'+esc(resType)+'</span><span class="chip">Mastery '+m+'%</span></div>'
+      +'<div class="bar" style="margin-bottom:12px"><i style="width:'+m+'%;background:'+barColor(m)+'"></i></div>'
+      +'<div class="res-links">'+resLinks(t.id,2)+'</div>'
+      +(s!=="Locked"?'<p style="margin:14px 0 0"><button class="btn small" data-learn="'+t.id+'">Open study workspace</button></p>':"")
+      +'</div></div>';
+    }).join("")
+  +'</div></div>'
+  /* side column */
+  +'<div class="stack">'
+  +'<div class="card"><div class="card-title"><h3>Topic mastery</h3></div>'
+  +topics.map(function(t){
+      var m=masteryOf(t.id);
+      return '<div class="mastery-row"><span class="mname" title="'+esc(t.title)+'">'+esc(t.title)+'</span>'
+      +'<span class="bar"><i style="width:'+m+'%;background:'+barColor(m)+'"></i></span><span class="mpct">'+m+'%</span></div>';
+    }).join("")
+  +'<p class="empty" style="margin-top:12px">Mastery is calculated only from your diagnostic and topic quiz answers.</p></div>'
+  +'<div class="card"><div class="card-title"><h3>Spaced repetition alerts</h3><span class="chip amber">'+alerts.length+' due</span></div>'
+  +(alerts.length?alerts.map(function(t){
+      var weak=(state.weak[t.id]||[]).join(", ");
+      return '<div class="alert"><div><b>'+esc(t.title)+' — '+masteryOf(t.id)+'%</b><span>Review before it decays further.'+(weak?" Focus on: "+esc(weak)+".":"")+'</span>'
+      +'<p style="margin:9px 0 0"><button class="btn small ghost" data-learn="'+t.id+'">Revise now</button></p></div></div>';
+    }).join("")
+    :'<p class="empty">Nothing due for revision right now. Weak topics will appear here automatically after quizzes.</p>')
+  +'</div>'
+  +'<div class="card"><div class="card-title"><h3>Your settings</h3></div>'
+  +'<p class="empty" style="margin-bottom:16px">'+p.minutes+' min/day · '+esc(p.format)+' · '+esc(p.level)+' level. Progress is saved in this browser.</p>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small ghost" id="retakeBtn">Retake diagnostic</button>'
+  +'<button class="btn small ghost" id="resetBtn">Reset all progress</button></div></div>'
+  +'</div></div></div>';
+  return html;
+}
+/* ============ Topic workspace + timed quiz ============ */
+var learnState=null;
+function viewLearn(topicId){
+  var t=topicById(topicId);
+  if(!t)return '<div class="wrap view"><div class="card"><p class="empty">Topic not found.</p></div></div>';
+  learnState={topic:t,answers:{},submitted:false,seconds:0,score:null};
+  var m=masteryOf(t.id);
+  return '<div class="wrap view">'
+  +'<button class="btn small ghost" data-nav="dashboard" style="margin-bottom:18px">← Back to dashboard</button>'
+  +'<div class="view-head"><h2>'+esc(t.title)+'</h2><p>'+esc(t.desc)+'</p>'
+  +'<div class="meta-row" style="margin-top:14px">'+diffChip(t.diff)+'<span class="chip">'+esc(TRACKS[t.track].name)+'</span>'
+  +'<span class="chip">~'+t.mins+' min</span><span class="chip violet">Your mastery: '+m+'%</span>'
+  +(t.pre.length?'<span class="chip">Requires: '+t.pre.map(function(p){return esc(topicById(p).title);}).join(", ")+'</span>':"")
+  +'</div></div>'
+  +'<div class="dash-grid"><div class="stack">'
+  +'<div class="card"><div class="card-title"><h3>Curated resources</h3>'+(state.profile?'<span class="chip teal">'+esc(state.profile.format)+' ranked first</span>':"")+'</div>'
+  +'<div class="res-links" style="flex-direction:column;align-items:stretch">'+resLinks(t.id)+'</div></div>'
+  +'<div class="card"><div class="card-title"><h3>Hands-on practice</h3></div><ol class="practice">'
+  +t.tasks.map(function(task){return '<li>'+esc(task)+'</li>';}).join("")+'</ol></div>'
+  +'</div><div class="stack">'
+  +'<div class="card" id="quizCard"></div>'
+  +'</div></div></div>';
+}
+function fmtTime(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r;}
+function renderQuiz(){
+  var t=learnState.topic,qs=QUESTIONS[t.id];
+  var answered=Object.keys(learnState.answers).length;
+  var html='<div class="card-title"><h3>Mastery quiz</h3><span class="timer" id="quizTimer">'+fmtTime(learnState.seconds)+'</span></div>'
+  +'<p class="empty" style="margin-bottom:18px">3 questions, timed. Submitting updates your mastery and re-ranks your roadmap instantly.</p>';
+  if(learnState.submitted){
+    var pct=Math.round((learnState.score/qs.length)*100);
+    html+='<div class="result-hero" style="padding:10px 0 20px"><div class="score">'+learnState.score+'/'+qs.length+'</div>'
+    +'<p class="empty">New mastery for '+esc(t.title)+': <b style="color:var(--ink)">'+masteryOf(t.id)+'%</b>'
+    +(masteryOf(t.id)>=60?" — the 60% gate is cleared, dependent topics are unlocked.":" — keep practising to cross the 60% gate.")+'</p></div>';
+  }
+  html+=qs.map(function(q,qi){
+    return '<div style="margin-bottom:24px"><p class="q-text" style="font-size:1.05rem">'+(qi+1)+'. '+esc(q[0])+'</p>'
+    +q[1].map(function(opt,oi){
+      var cls="answer";
+      if(learnState.submitted&&oi===q[2])cls+=" correct";
+      else if(learnState.submitted&&learnState.answers[qi]===oi)cls+=" wrong";
+      else if(learnState.answers[qi]===oi)cls+=" sel";
+      return '<button type="button" class="'+cls+'" data-q="'+qi+'" data-opt="'+oi+'" '+(learnState.submitted?"disabled":"")+'><span class="letter">'+"ABCD"[oi]+'</span>'+esc(opt)+'</button>';
+    }).join("")
+    +(learnState.submitted?'<div class="feedback '+(learnState.answers[qi]===q[2]?"ok":"bad")+'" style="margin:6px 0 0">'
+      +(learnState.answers[qi]===q[2]?"Correct.":"Not quite — sub-concept logged: "+esc(q[3])+".")
+      +'<p>'+esc(q[4])+'</p></div>':"")
+    +'</div>';
+  }).join("");
+  if(!learnState.submitted){
+    html+='<button class="btn" id="submitQuiz" style="width:100%;justify-content:center" '+(answered<qs.length?"disabled":"")+'>Submit quiz ('+answered+'/'+qs.length+' answered)</button>';
+  }else{
+    html+='<button class="btn" data-nav="dashboard" style="width:100%;justify-content:center">See my re-ranked roadmap</button>'
+    +'<button class="btn ghost" id="retryQuiz" style="width:100%;justify-content:center;margin-top:10px">Retake this quiz</button>';
+  }
+  document.getElementById("quizCard").innerHTML=html;
+  document.querySelectorAll("[data-q]").forEach(function(b){
+    b.addEventListener("click",function(){
+      learnState.answers[b.getAttribute("data-q")]=parseInt(b.getAttribute("data-opt"),10);
+      renderQuiz();
+    });
+  });
+  var submit=document.getElementById("submitQuiz");
+  if(submit)submit.addEventListener("click",submitQuiz);
+  var retry=document.getElementById("retryQuiz");
+  if(retry)retry.addEventListener("click",function(){go("learn",learnState.topic.id);});
+}
+function submitQuiz(){
+  var t=learnState.topic,qs=QUESTIONS[t.id];
+  var score=0,weak=[];
+  qs.forEach(function(q,qi){
+    if(learnState.answers[qi]===q[2])score++;
+    else weak.push(q[3]);
+  });
+  var pct=Math.round((score/qs.length)*100);
+  var old=masteryOf(t.id);
+  state.mastery[t.id]=state.assessed[t.id]?Math.round(old*0.4+pct*0.6):pct;
+  state.assessed[t.id]=true;
+  state.weak[t.id]=weak;
+  state.lastQuiz[t.id]=Date.now();
+  learnState.submitted=true;learnState.score=score;
+  if(quizTimer){clearInterval(quizTimer);quizTimer=null;}
+  saveState();renderQuiz();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function bindLearn(topicId){
+  if(!topicById(topicId))return;
+  renderQuiz();
+  quizTimer=setInterval(function(){
+    learnState.seconds++;
+    var el=document.getElementById("quizTimer");
+    if(el)el.textContent=fmtTime(learnState.seconds);
+  },1000);
+}
+/* ============ Catalog + prerequisite graph ============ */
+var catalogState={q:"",track:"all",format:"all",diff:"all",mode:"resources"};
+function allResources(){
+  var out=[];
+  TOPICS.forEach(function(t){
+    (RESOURCES[t.id]||[]).forEach(function(r){
+      out.push({title:r[0],url:r[1],type:r[2],diff:r[3],source:r[4],topic:t});
+    });
+  });
+  return out;
+}
+function viewCatalog(){
+  return '<div class="wrap view"><div class="view-head"><h2>Resource catalog</h2>'
+  +'<p>36 hand-picked resources across both tracks — MDN, freeCodeCamp, GeeksforGeeks, NeetCode, LeetCode and official docs. Search, filter, or switch to the prerequisite graph.</p></div>'
+  +'<div class="toolbar">'
+  +'<input type="search" id="catSearch" placeholder="Search resources, topics, sources…" value="'+esc(catalogState.q)+'" aria-label="Search resources">'
+  +'<select id="catTrack" aria-label="Filter by track"><option value="all">All tracks</option>'
+  +'<option value="dsa"'+(catalogState.track==="dsa"?" selected":"")+'>DSA</option>'
+  +'<option value="fullstack"'+(catalogState.track==="fullstack"?" selected":"")+'>Full-Stack</option></select>'
+  +'<select id="catFormat" aria-label="Filter by format"><option value="all">All formats</option>'
+  +["Video","Hands-on Coding","Reading"].map(function(f){
+      return '<option value="'+f+'"'+(catalogState.format===f?" selected":"")+'>'+f+'</option>';}).join("")+'</select>'
+  +'<select id="catDiff" aria-label="Filter by difficulty"><option value="all">All levels</option>'
+  +DIFFS.map(function(d){return '<option value="'+d+'"'+(catalogState.diff===d?" selected":"")+'>'+d+'</option>';}).join("")+'</select>'
+  +'<div class="seg" role="tablist"><button id="modeRes" class="'+(catalogState.mode==="resources"?"active":"")+'">Resources</button>'
+  +'<button id="modeGraph" class="'+(catalogState.mode==="graph"?"active":"")+'">Prerequisite graph</button></div>'
+  +'</div><div id="catResults"></div></div>';
+}
+function renderCatalogResults(){
+  var box=document.getElementById("catResults");
+  if(catalogState.mode==="graph"){
+    box.innerHTML=["dsa","fullstack"].map(function(track){
+      if(catalogState.track!=="all"&&catalogState.track!==track)return "";
+      return '<div class="graph-track"><h3 class="display" style="margin-bottom:14px">'+esc(TRACKS[track].name)+'</h3>'
+      +trackTopics(track).map(function(t){
+        var m=masteryOf(t.id);
+        return '<div class="graph-row"><span class="node '+(t.pre.length?"":"root")+'">'+esc(t.title)+'</span>'
+        +(t.pre.length?'<span class="arrow">requires</span>'+t.pre.map(function(p){
+            return '<span class="chip">'+esc(topicById(p).title)+' · '+masteryOf(p)+'%</span>';}).join('<span class="arrow">+</span>')
+          :'<span class="chip teal">Foundation — no prerequisites</span>')
+        +'<span class="chip '+(m>=60?"green":"")+'" style="margin-left:auto">Mastery '+m+'%</span></div>';
+      }).join("")+'</div>';
+    }).join("");
+    return;
+  }
+  var q=catalogState.q.toLowerCase();
+  var list=allResources().filter(function(r){
+    if(catalogState.track!=="all"&&r.topic.track!==catalogState.track)return false;
+    if(catalogState.format!=="all"&&r.type!==catalogState.format)return false;
+    if(catalogState.diff!=="all"&&r.diff!==catalogState.diff)return false;
+    if(q&&(r.title+" "+r.topic.title+" "+r.source+" "+r.type).toLowerCase().indexOf(q)===-1)return false;
+    return true;
+  });
+  if(!list.length){
+    box.innerHTML='<div class="card"><p class="empty">No resources match those filters. Try clearing the search or choosing a different format.</p></div>';
+    return;
+  }
+  box.innerHTML='<p class="empty" style="margin-bottom:16px">Showing '+list.length+' of 36 resources</p>'
+  +'<div class="grid3">'+list.map(function(r){
+    return '<div class="card res-card"><div class="meta-row" style="margin:0"><span class="chip violet">'+esc(r.type)+'</span>'+diffChip(r.diff)+'</div>'
+    +'<h3>'+esc(r.title)+'</h3><span class="src">'+esc(r.source)+' · '+esc(r.topic.title)+'</span>'
+    +'<a class="open" href="'+r.url+'" target="_blank" rel="noopener">Open resource '+ICONS.ext+'</a></div>';
+  }).join("")+'</div>';
+}
+function bindCatalog(){
+  renderCatalogResults();
+  document.getElementById("catSearch").addEventListener("input",function(e){
+    catalogState.q=e.target.value;renderCatalogResults();
+  });
+  [["catTrack","track"],["catFormat","format"],["catDiff","diff"]].forEach(function(pair){
+    document.getElementById(pair[0]).addEventListener("change",function(e){
+      catalogState[pair[1]]=e.target.value;renderCatalogResults();
+    });
+  });
+  document.getElementById("modeRes").addEventListener("click",function(){
+    catalogState.mode="resources";document.getElementById("app").innerHTML=viewCatalog();bindCatalog();
+  });
+  document.getElementById("modeGraph").addEventListener("click",function(){
+    catalogState.mode="graph";document.getElementById("app").innerHTML=viewCatalog();bindCatalog();
+  });
+}
+/* ============ Init ============ */
+applyTheme();
+go("home");
+</script>
+</body>
+</html>
